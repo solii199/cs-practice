@@ -33,3 +33,28 @@ def matrix_multiply(left, right):
     return result.tolist()
 
 
+def transpose_matrix(matrix):
+    table = np.array(matrix)
+    transposed = table.T
+    return transposed.tolist()
+
+
+def solve_system(matrix, vector):
+    a = np.array(matrix)
+    b = np.array(vector)
+    x = np.linalg.solve(a, b)
+    rounded = np.round(x, 6)
+    return rounded.tolist()
+
+
+def tensor_channel_mean(tensor):
+    arr = np.array(tensor)
+    mean_arr = arr.mean(axis=-1)
+    return mean_arr.tolist()
+
+
+def point_distance(first, second):
+    p1 = np.array(first)
+    p2 = np.array(second)
+    distance = np.linalg.norm(p1 - p2)
+    return round(float(distance), 6)
